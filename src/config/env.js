@@ -18,7 +18,10 @@ const envSchema = z.object({
     .string()
     .transform((v) => v === 'true')
     .default('true'),
-  SMTP_USER: z.string().email(),
+  // Login SMTP : pas forcément un email (Brevo fournit parfois un
+  // identifiant technique du type 9xxxxx001@smtp-brevo.com, LWS
+  // utilise l'adresse complète) — on exige juste une valeur non vide.
+  SMTP_USER: z.string().min(1),
   SMTP_PASS: z.string().min(1),
 
   MAIL_FROM_NAME: z.string().default('Veilonne Group'),
