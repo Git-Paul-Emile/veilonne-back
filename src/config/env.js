@@ -1,0 +1,43 @@
+import 'dotenv/config';
+import { z } from 'zod';
+
+/**
+ * Validation des variables d'environnement au démarrage.
+ * Si une variable obligatoire manque, le serveur refuse de démarrer
+ * avec un message clair — plutôt que d'échouer silencieusement au
+ * premier envoi d'email (fail fast).
+ */
+const envSchema = z.object({
+  PORT: z.coerce.number().default(3001),
+  NODE_ENV: z.enum(['development', 'production', 'test']).default('development'),
+  CORS_ORIGINS: z.string().min(1),
+
+  SMTP_HOST: z.string().min(1),
+  SMTP_PORT: z.coerce.number(),
+  SMTP_SECURE: z
+    .string()
+    .transform((v) => v === 'true')
+    .default('true'),
+  SMTP_USER: z.string().email(),
+  SMTP_PASS: z.string().min(1),
+
+  MAIL_FROM_NAME: z.string().default('Veilonne Group'),
+  MAIL_FROM: z.string().email(),
+  MAIL_TO: z.string().email(),
+});
+
+const parsed = envSchema.safeParse(process.env);
+
+if (!parsed.success) {
+  console.error('❌ Configuration invalide (.env) :');
+  for (const issue of parsed.error.issues) {
+    console.error(`   - ${issue.path.join('.')}: ${issue.message}`);
+  }
+  process.exit(1);
+}
+
+export const env = {
+  ...parsed.data,
+  corsOrigins: parsed.data.CORS_ORIGINS.split(',').map((o) => o.trim()),
+  isProd: parsed.data.NODE_ENV === 'production',
+};
