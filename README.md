@@ -63,6 +63,27 @@ de passe de la boîte sales@veilonne.com.
   répond "succès" sans rien envoyer
 - **Body limité à 50 kb**
 
+## Production sur Render : provider Brevo
+
+Render (plan gratuit) bloque les ports SMTP sortants (25/465/587) depuis
+septembre 2025 → le SMTP LWS y est injoignable (ETIMEDOUT). Le service
+mailer supporte donc deux fournisseurs, choisis par variable d'env :
+
+- `MAIL_PROVIDER=smtp` (défaut) : Nodemailer + SMTP LWS — dev local
+- `MAIL_PROVIDER=brevo` : API HTTP Brevo (HTTPS/443, jamais bloqué) — Render
+
+Variables à définir sur Render (Dashboard → service → Environment) :
+
+```
+MAIL_PROVIDER=brevo
+BREVO_API_KEY=xkeysib-...
+LOGO_URL=https://www.veilonne.com/logo-email.png
+```
+
+En mode brevo, le logo des emails est chargé depuis LOGO_URL (l'API HTTP
+ne transporte pas d'images inline cid:) — le fichier est dans
+`front/public/logo-email.png`, servi par le site après déploiement.
+
 ## Déploiement
 
 L'hébergement mutualisé LWS ne fait pas tourner Node.js : déployer ce

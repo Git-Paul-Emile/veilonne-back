@@ -24,6 +24,28 @@ const envSchema = z.object({
   MAIL_FROM_NAME: z.string().default('Veilonne Group'),
   MAIL_FROM: z.string().email(),
   MAIL_TO: z.string().email(),
+
+  /**
+   * Fournisseur d'envoi :
+   * - 'smtp'  : Nodemailer via le SMTP LWS (dev local, hébergeurs qui
+   *             autorisent le port 465)
+   * - 'brevo' : API HTTP Brevo (production sur Render : les ports SMTP
+   *             sortants y sont bloqués sur le plan gratuit, l'API
+   *             passe par HTTPS/443 qui, lui, est toujours ouvert)
+   */
+  MAIL_PROVIDER: z.enum(['smtp', 'brevo']).default('smtp'),
+  BREVO_API_KEY: z.string().optional().default(''),
+  // URL publique du logo pour les emails envoyés via Brevo
+  // (l'API HTTP ne gère pas les images inline cid: comme le SMTP)
+  LOGO_URL: z.string().url().default('https://www.veilonne.com/logo-email.png'),
+}).superRefine((data, ctx) => {
+  if (data.MAIL_PROVIDER === 'brevo' && !data.BREVO_API_KEY) {
+    ctx.addIssue({
+      code: z.ZodIssueCode.custom,
+      path: ['BREVO_API_KEY'],
+      message: "BREVO_API_KEY est obligatoire quand MAIL_PROVIDER=brevo",
+    });
+  }
 });
 
 const parsed = envSchema.safeParse(process.env);

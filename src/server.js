@@ -1,10 +1,10 @@
 import app from './app.js';
 import { env } from './config/env.js';
-import { verifySmtp } from './services/mailer.service.js';
+import { verifyMailer } from './services/mailer.service.js';
 
 const server = app.listen(env.PORT, () => {
   console.log(`🚀 API Veilonne démarrée sur http://localhost:${env.PORT} (${env.NODE_ENV})`);
-  verifySmtp();
+  verifyMailer();
 });
 
 /**
