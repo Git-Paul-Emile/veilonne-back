@@ -18,10 +18,9 @@ import {
  * - Noir    : #121212
  * - Fond    : #F5F5F4
  *
- * Le logo est embarqué en pièce jointe inline (cid:veilonne-logo) :
- * contrairement à une URL externe, il s'affiche même si le client
- * mail bloque les images distantes (comportement par défaut
- * d'Outlook et de beaucoup de messageries).
+ * Le logo est chargé depuis une URL publique (LOGO_URL, cf. .env) :
+ * l'API HTTP Resend ne transporte pas d'images inline cid:, il faut
+ * une image accessible depuis Internet.
  */
 export const brand = {
   accent: '#FF4E24',
@@ -33,7 +32,7 @@ export const brand = {
   border: '#e7e5e4',
 };
 
-export default function EmailLayout({ preview, logoSrc = 'cid:veilonne-logo', children }) {
+export default function EmailLayout({ preview, logoSrc, children }) {
   const year = new Date().getFullYear();
 
   return (

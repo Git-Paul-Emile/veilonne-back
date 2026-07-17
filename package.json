@@ -1,7 +1,7 @@
 {
   "name": "veilonne-back",
   "version": "1.0.0",
-  "description": "API Veilonne - envoi des demandes de devis par email (Nodemailer + React Email)",
+  "description": "API Veilonne - envoi des demandes de devis par email (Resend + React Email)",
   "type": "module",
   "private": true,
   "engines": {
@@ -12,7 +12,7 @@
     "start": "tsx src/server.js",
     "email:preview": "tsx scripts/preview-emails.js",
     "email:test": "tsx scripts/send-test.js",
-    "email:diagnose": "tsx scripts/smtp-diagnose.js"
+    "email:diagnose": "tsx scripts/resend-diagnose.js"
   },
   "dependencies": {
     "@react-email/components": "^0.5.0",
@@ -22,9 +22,9 @@
     "express": "^4.21.0",
     "express-rate-limit": "^7.4.0",
     "helmet": "^8.0.0",
-    "nodemailer": "^6.9.15",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
+    "resend": "^4.0.1",
     "tsx": "^4.19.0",
     "zod": "^3.23.8"
   }
