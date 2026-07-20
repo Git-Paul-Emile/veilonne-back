@@ -107,7 +107,8 @@ n'importe quel autre projet.
 
 L'hébergement mutualisé LWS ne fait pas tourner Node.js : déployer ce
 dossier sur un VPS LWS ou un service Node (Railway, Render…), pointer
-`api.veilonne.com` dessus, et définir `VITE_API_URL=https://api.veilonne.com`
-dans `front/.env.production` (déjà créé). En production, mettre
+`https://veilonne-back-isak.onrender.com` dessus, et définir
+`VITE_API_URL=https://veilonne-back-isak.onrender.com` dans
+`front/.env.production` (déjà créé). En production, mettre
 `NODE_ENV=production` dans le `.env` / les variables d'environnement du
 serveur.
